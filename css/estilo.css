@@ -51,7 +51,12 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;paddi
 .ficha,.ubicacion{padding:clamp(3.5rem,8vw,7rem) 0}
 .ficha dl{padding:0 var(--m)}.ficha dl div{display:grid;gap:.15rem;padding:1.1rem 0;border-top:1px solid var(--linea)}.ficha dl div:last-child{border-bottom:1px solid var(--linea)}
 .ficha dt{font-weight:600}.ficha dd{max-width:44rem}
-.ubicacion{padding-top:0}.ubicacion>div:last-child{padding:0 var(--m)}.ubicacion p{max-width:36rem;margin-bottom:1rem}
+.ubicacion{padding-top:0}.ubicacion>.cab+div{padding:0 var(--m)}.ubicacion p{max-width:36rem;margin-bottom:1rem}
+.mapa{margin:1.5rem 0 0}.plano{position:relative;container-type:inline-size;overflow:hidden;background:#e7e0d3}.plano img{display:block;width:100%;height:auto}.plano ul{list-style:none;margin:0;padding:0}
+.plano li{position:absolute;left:var(--x);top:var(--y);transform:translate(var(--t));padding:.3rem .5rem;background:var(--papel);font-size:.8125rem;line-height:1.25;white-space:nowrap}.plano b{display:block;font-weight:600}
+.plano .yo{background:var(--ladrillo);color:#fff}.plano .monte{background:var(--monte);color:#fff}
+.mapa figcaption{padding:.9rem var(--m) 0;font-size:.9375rem;max-width:calc(46rem + 2*var(--m))}.mapa figcaption a{display:inline-block;padding:.15rem 0}
+.ubicacion .lugares{margin:2rem var(--m) 0}
 .lugares{max-width:44rem}.lugares div{display:grid;gap:.15rem;padding:1.1rem 0;border-top:1px solid var(--linea)}.lugares div:last-child{border-bottom:1px solid var(--linea)}.lugares dt{font-weight:600}.lugares a{display:block;width:fit-content;padding:.35rem 0;font-size:.95em}
 .contacto{background:var(--monte);color:#fff;padding:clamp(5rem,13vw,11rem) var(--m)}.contacto h2{font-size:clamp(3rem,9vw,8rem)}.contacto p{margin:1.5rem 0 2rem}.contacto .tel{margin:1.5rem 0 0}.contacto .tel a{display:inline-block;padding:.4rem 0;color:inherit;text-underline-offset:.4em}
 footer{background:var(--granito);color:#e6dfd5;padding:2.5rem var(--m);font-size:.9375rem}footer p{max-width:52rem}
@@ -64,7 +69,7 @@ footer{background:var(--granito);color:#e6dfd5;padding:2.5rem var(--m);font-size
 @media(max-aspect-ratio:1/1){.pelicula video{aspect-ratio:9/16;max-height:88svh;object-fit:contain}}
 .doble{display:grid;gap:.75rem}.doble img{aspect-ratio:4/5;object-fit:cover}
 @media(min-width:760px){.doble{grid-template-columns:1fr 1fr}}
-@media(min-width:760px){.cifras dl{grid-template-columns:repeat(4,1fr);align-items:start}.ficha dl div{grid-template-columns:15rem 1fr;gap:2rem}.lugares div{grid-template-columns:10rem 1fr;gap:2rem}.pelicula video{width:calc(100% - 2*var(--m));margin:0 var(--m)}.barra nav{display:flex}}
+@media(min-width:760px){.cifras dl{grid-template-columns:repeat(4,1fr);align-items:start}.ficha dl div{grid-template-columns:15rem 1fr;gap:2rem}.lugares div{grid-template-columns:10rem 1fr;gap:2rem}.mapa{margin:3rem var(--m) 0}.mapa figcaption{padding-left:0;padding-right:0}.plano li{left:var(--X);top:var(--Y);transform:translate(var(--T));font-size:clamp(.875rem,1.15vw,1.0625rem);padding:.4rem .7rem}.pelicula video{width:calc(100% - 2*var(--m));margin:0 var(--m)}.barra nav{display:flex}}
 @media(min-width:1000px){
 .espacio{grid-template-columns:62% 1fr;align-items:end;gap:.75rem 0}.espacio.par{grid-template-columns:1fr 62%}.espacio.par .grande{order:2}
 .texto{padding:0 var(--m) 1rem clamp(2rem,4vw,5rem)}.par .texto{padding:0 clamp(2rem,4vw,5rem) 1rem var(--m)}
@@ -75,7 +80,7 @@ footer{background:var(--granito);color:#e6dfd5;padding:2.5rem var(--m);font-size
 .apoyo.n4 .clip{grid-column:1/-1}
 .apoyo.alto.n3 .clip,.apoyo.alto.n3>*,.apoyo.alto.n3 .clip+.foto:last-child,.apoyo.alto.n3 .foto:last-child{grid-column:span 4}.apoyo.alto.n4>*,.apoyo.alto.n4 .clip,.apoyo.alto.n4 .foto,.apoyo.alto.n4 .foto:last-child{grid-column:span 3}.apoyo.alto .foto img,.apoyo.alto .foto:last-child img,.apoyo.alto .clip video{height:auto;aspect-ratio:3/4}
 .doble{grid-template-columns:1fr 1fr}.doble .foto img{aspect-ratio:2/3}
-.ficha,.ubicacion{display:grid;grid-template-columns:38% 1fr}.ficha .cab h2,.ubicacion .cab h2{font-size:clamp(2.25rem,3.6vw,3.75rem)}.ficha .cab{position:sticky;top:6rem;align-self:start}
+.ficha,.ubicacion{display:grid;grid-template-columns:38% 1fr}.ubicacion>.mapa,.ubicacion>.lugares{grid-column:1/-1}.ubicacion>.lugares{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:4rem}.ubicacion .lugares div{border-bottom:0}.ficha .cab h2,.ubicacion .cab h2{font-size:clamp(2.25rem,3.6vw,3.75rem)}.ficha .cab{position:sticky;top:6rem;align-self:start}
 .galeria .cab{display:flex;justify-content:space-between;align-items:end}}
 @media(hover:hover){.foto:hover img{transform:scale(1.025)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
